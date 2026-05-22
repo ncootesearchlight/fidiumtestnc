@@ -1,0 +1,24 @@
+name: deal_analysis
+version: '1.0.0'
+config-version: 2
+profile: deal_analysis
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  deal_analysis:
+    +persist_docs:
+      relation: true
+      columns: true
+    stage:
+      +schema: STAGE
+      +materialized: table
+    int:
+      +schema: INT
+      +materialized: table
+    gold:
+      +schema: GOLD
+      +materialized: table
